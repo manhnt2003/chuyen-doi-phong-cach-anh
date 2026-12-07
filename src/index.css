@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: #0d0d10;
+  color: #f4f4f5;
+  color-scheme: dark;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Custom sleek dark scrollbar matching Google Flow aesthetic */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2a2a35;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3f3f4e;
+}
+
+/* Custom amber range slider for style intensity */
+input[type='range'].flow-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type='range'].flow-slider::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 9999px;
+  background: transparent;
+}
+
+input[type='range'].flow-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #f59e0b;
+  border: 2px solid #0d0d10;
+  box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.5);
+  margin-top: -5px;
+  transition: transform 0.12s ease, background-color 0.12s ease;
+}
+
+input[type='range'].flow-slider::-webkit-slider-thumb:hover {
+  background: #fbbf24;
+  transform: scale(1.12);
+}
+
+input[type='range'].flow-slider::-moz-range-track {
+  height: 6px;
+  border-radius: 9999px;
+  background: transparent;
+}
+
+input[type='range'].flow-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #f59e0b;
+  border: 2px solid #0d0d10;
+  box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.5);
+  transition: transform 0.12s ease, background-color 0.12s ease;
+}
