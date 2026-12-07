@@ -1,7 +1,7 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
-  "productName": "Chuyen Doi Phong Cach Anh",
-  "version": "1.0.0",
+  "productName": "Atelier AI",
+  "version": "2.0.0",
   "identifier": "com.manhnt2003.chuyendoiphongcachanh",
   "build": {
     "frontendDist": "../dist",
@@ -12,11 +12,11 @@
   "app": {
     "windows": [
       {
-        "title": "Chuyển Đổi Phong Cách Ảnh AI",
-        "width": 1280,
-        "height": 820,
-        "minWidth": 900,
-        "minHeight": 600,
+        "title": "Atelier AI — Chuyển Đổi Phong Cách Ảnh",
+        "width": 1340,
+        "height": 860,
+        "minWidth": 960,
+        "minHeight": 640,
         "center": true,
         "resizable": true,
         "fullscreen": false

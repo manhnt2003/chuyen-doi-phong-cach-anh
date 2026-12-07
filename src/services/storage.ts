@@ -185,7 +185,7 @@ export function base64ToBlob(base64: string, mimeType = 'image/png'): Blob {
 export async function normalizeImageBlob(
   input: Blob,
   maxEdge = 1280,
-  jpegQuality = 0.92,
+  jpegQuality = 0.96,
 ): Promise<{ blob: Blob; mimeType: string; width: number; height: number }> {
   const url = URL.createObjectURL(input);
   try {

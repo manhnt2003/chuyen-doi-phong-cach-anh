@@ -1,55 +1,40 @@
-# Chuyển Đổi Phong Cách Ảnh AI (Web & Windows Desktop)
+# Atelier AI — Chuyển Đổi Phong Cách Ảnh Chuyên Nghiệp (Web & Windows Desktop)
 
-Ứng dụng chuyển đổi phong cách ảnh gốc (**Image-to-Image Style Transfer**) giữ trọn vẹn thẩm mỹ **Google Flow** (dark-mode + điểm nhấn vàng cam `amber/orange`, bố cục 2 cột chuyên nghiệp), chạy mượt cả trên **Web (Vercel)** và **Windows Desktop (Tauri .exe)**.
+Studio chuyển đổi phong cách ảnh gốc (**Image-to-Image Style Transfer**) thiết kế chuẩn ngôn ngữ thẩm mỹ **Apple macOS / Apple Photos** (theo tiêu chuẩn [Impeccable](https://github.com/pbakaus/impeccable) — giao diện Tối Pro Studio & Sáng Apple thanh lịch, trực quan, dễ dùng), chạy trên cả **Web (Vercel)** và **Desktop Windows (Tauri v2 `.exe`)**.
 
-## Điểm nổi bật
+## Điểm nổi bật phiên bản thương mại (hiện mở miễn phí 100%)
 
-- **Dùng miễn phí ngay không cần API Key**: Mặc định chọn sẵn **FLUX.1-Kontext-Dev** (ZeroGPU miễn phí `[Img2Img chuẩn]`) giữ chuẩn gương mặt, dáng người, trang phục và bố cục gốc — chỉ cần tải ảnh lên (chọn file, kéo thả hoặc dán `Ctrl+V`) và nhấn **Chuyển đổi phong cách**.
-- **Hệ thống AI phân hạng 4 cấp + Auto-Fallback & Multi-Key Rotation**:
-  1. **Hạng 1 — Img2Img SOTA (ZeroGPU & Cloud)**: `FLUX.1-Kontext-Dev`, `FireRed-Image-Edit 1.0 Fast`, `Qwen-Image-Edit-2511`, `Qwen-Image-Edit-2509`, `Qwen-Image-Edit` (hỗ trợ HF Token tăng hạn mức ZeroGPU + SiliconFlow / ModelScope Cloud).
-  2. **Hạng 2 — Google Gemini / Nano Banana**: `gemini-2.5-flash-image`, `gemini-3.1-flash-image`, `gemini-nano-banana-2.1` qua Google AI Studio Key.
-  3. **Hạng 3 — Tốc độ cao & Free Tier rộng**: `Kwai-Kolors/Kolors` (SiliconFlow), `FLUX.1-schnell-Free` (Together AI), `FLUX.1-schnell`, `Qwen-Image` (tự động dùng `gemini-2.5-flash` Vision mô tả chi tiết ảnh gốc nếu có Gemini Key).
-  4. **Hạng 4 — Dự phòng tức thì không cần Key**: `Pollinations.ai` (`flux` / `kontext`).
-  - Hỗ trợ nhập **nhiều API Key trên nhiều dòng** cho từng hãng để tự xoay vòng khi gặp `429` / hết hạn mức.
-  - Có sẵn Vercel Serverless Proxy (`/api/proxy`) cho các REST API bị chặn CORS trên trình duyệt.
-- **14 phong cách cài sẵn + Phong cách tùy chỉnh + Ghi chú thêm**.
-- **Mức độ phong cách (10%–100%)**: Thanh trượt kéo mượt đồng bộ 2 chiều với 3 nút chọn nhanh (`Nhẹ 35%` | `Vừa 65%` | `Mạnh 90%`).
-- **9 tỷ lệ khung hình**: `Giữ nguyên`, `1:1`, `16:9`, `9:16`, `4:3`, `3:4`, `3:2`, `2:3`, `21:9` — xử lý khung hình chuẩn không làm méo chủ thể.
-- **Lưu trữ chuẩn trình duyệt (không phụ thuộc SDK ngoài)**: Cấu hình & API Key lưu tại `localStorage`; toàn bộ ảnh gốc & lịch sử phiên bản lưu bằng **IndexedDB** (không gặp lỗi `QuotaExceededError` 5MB); tự động chuẩn hóa cạnh dài tối đa `1280px` trước khi gửi API.
+- **Chất lượng Img2Img thế hệ mới (FLUX.2 & Identity Lock)**:
+  - Mặc định sử dụng **FLUX.2-klein-9B** (`[Img2Img chuẩn]`, tiết kiệm 5× hạn mức ZeroGPU, giữ nét mặt & bố cục sắc nét) cùng **FLUX.1-Kontext-Dev (28 bước, guidance chuẩn 2.5)**, **FLUX.2-dev Pro**, **FireRed-Image-Edit 1.1 (8 bước)**, **FLUX Style Shaping**, **Qwen-Image-Edit-2511/2509**, và **Google Gemini Nano Banana 2.1 / 2.5 / 3.1**.
+  - **Không bao giờ tự ý rơi xuống ảnh sai mặt**: chuỗi dự phòng chỉ chuyển giữa các model Img2Img thật; khi hết quota ZeroGPU ẩn danh theo IP sẽ gợi ý nhập HF Token / Gemini Key miễn phí hoặc chạy ngay bằng **Studio Art Engine (Offline 0 giây)**.
+  - Bật mặc định **Bảo toàn khuôn mặt & bố cục (Identity Lock)** và **Tăng cường độ chi tiết HD**.
+- **44 phong cách nghệ thuật chuyên sâu**: Chia 6 nhóm rõ ràng (*Hội họa*, *Anime & Truyện*, *3D & Mô hình*, *Điện ảnh & Phim*, *Thương mại Pro*, *Yêu thích*), kèm tìm kiếm nhanh, đánh dấu sao Yêu thích, Phong cách tùy chỉnh và các chip tinh chỉnh prompt nhanh.
+- **Chuyển phong cách theo Ảnh mẫu (Style Reference)**: Tải thêm 1 ảnh mẫu nghệ thuật bất kỳ để chuyển trực tiếp bảng màu, ánh sáng và nét cọ sang ảnh gốc của bạn.
+- **Chạy hàng loạt nhiều phong cách (Multi-Style Batch)**: Chọn tối đa **4 phong cách cùng lúc**, bấm 1 lần tạo trọn bộ phiên bản để so sánh & chọn lựa nhanh cho khách hàng hoặc mạng xã hội.
+- **Kho ảnh đã tạo (Gallery) & Xem chi tiết toàn màn hình (Lightbox Inspector)**:
+  - Duyệt toàn bộ tác phẩm lưu vĩnh viễn trên máy (IndexedDB), lọc theo Yêu thích / Phong cách / Tìm kiếm.
+  - Chọn nhiều ảnh để tải hàng loạt hoặc ghép **Moodboard PNG** một chạm.
+  - Bấm vào từng ảnh để xem chi tiết: **Phóng to 100%–300%**, **So sánh Trước/Sau ngay trong Lightbox**, giữ `Space` xem nhanh ảnh gốc, phím `←`/`→` lướt ảnh, xem đầy đủ kích thước pixel, model, prompt (kèm Copy Prompt) và ghi chú dự án.
+- **Bộ công cụ Hậu kỳ & Xuất ảnh thương mại (Pro Workflow)**:
+  - **Hậu kỳ 60fps & Trộn ảnh gốc (0%–85%)**: Tinh chỉnh độ sáng, tương phản, rực màu, sắc nét và hòa trộn lại chi tiết thật từ ảnh gốc mà không cần chờ AI vẽ lại.
+  - **Tăng độ phân giải 2× HD**: Kết hợp AI **Real-ESRGAN 2×** và thuật toán **Smart HD 2×** (Progressive Lanczos + Unsharp Mask).
+  - **Dùng kết quả làm ảnh nguồn (Chain Edit)** & **Tạo biến thể mới (Re-roll seed)**.
+  - **Xuất ảnh chuyên nghiệp**: Chọn PNG / JPG / WebP, độ phân giải 1× hoặc 2× HD, **Xuất ảnh ghép Trước/Sau (Ngang hoặc Chia đôi 50/50)** sẵn sàng đăng mạng xã hội, và **Copy ảnh trực tiếp vào Clipboard**.
+- **Xoay vòng đa API Key (Multi-Key Rotation)** + **Vercel CORS Proxy (`/api/proxy`)** + **Giao diện Sáng / Tối chuẩn Apple**.
 
-## Công nghệ sử dụng
-
-- **Frontend**: React 19, TypeScript, Vite 8, Tailwind CSS v4 (`@tailwindcss/vite`), Lucide React, `@gradio/client`
-- **Desktop**: Tauri v2 (Windows NSIS `.exe` installer)
-- **Serverless Proxy**: Vercel Functions (`/api/proxy`)
-- **Package Manager**: `pnpm`
-
-## Chạy phát triển (Web)
+## Cài đặt & Phát triển
 
 ```bash
 pnpm install
 pnpm run dev
-```
-
-Kiểm tra lint & build production:
-
-```bash
 pnpm run lint
 pnpm run build
 ```
 
 ## Build ứng dụng Desktop Windows (Tauri `.exe`)
 
-Yêu cầu trên Windows: Rust (`rustup`) và **Visual Studio C++ Build Tools (MSVC)** + Windows SDK.
-
-Dự án đã cấu hình sẵn Cargo tiết kiệm bộ nhớ (`src-tauri/.cargo/config.toml` với `jobs = 2` và `[profile.release]` với `debug = false`, `strip = true`) để tránh lỗi thiếu bộ nhớ ảo khi biên dịch crate `windows`:
-
 ```bash
 pnpm tauri build
 ```
 
-Sau khi build xong, file cài đặt `.exe` nằm trong `src-tauri/target/release/bundle/nsis/` (hoặc đã được sao chép sẵn ra thư mục `release/` nếu build trên máy hiện tại). Có thể dọn sạch thư mục tạm >1GB bằng:
-
-```bash
-cd src-tauri && cargo clean
-```
+Bộ cài đặt Windows NSIS (`Atelier AI_2.0.0_x64-setup.exe`) và bản chạy trực tiếp (`atelier-ai-portable.exe`) được sao chép sẵn ra thư mục `release/` ở gốc dự án, sau đó dọn sạch thư mục tạm `src-tauri/target` bằng `cargo clean`.
